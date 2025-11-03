@@ -3,6 +3,7 @@ import HeroSection from '../../components/HeroSection/HeroSection';
 import TextBlock from '../../components/TextBlock/TextBlock';
 import FeatureGrid from '../../components/FeatureGrid/FeatureGrid';
 import Testimonial from '../../components/Testimonial/Testimonial';
+import CtaBanner from '../../components/CtaBanner/CtaBanner';
 import styles from './Home.module.css';
 import type { PageData, Section } from '../../types/sections';
 
@@ -27,6 +28,8 @@ const Home: React.FC = () => {
         return <FeatureGrid key={i} {...section} />;
       case 'testimonial':
         return <Testimonial key={i} {...section} />;
+      case 'ctaBanner':
+        return <CtaBanner key={i} {...section} />;
       default:
         return null;
     }
