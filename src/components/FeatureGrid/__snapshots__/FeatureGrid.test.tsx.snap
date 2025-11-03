@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FeatureGrid > matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="_section_06149e"
+  >
+    <h3>
+      Why Choose Us
+    </h3>
+    <div
+      class="_grid_06149e"
+    >
+      <div
+        class="_card_06149e"
+      >
+        <div
+          class="_icon_06149e"
+        >
+          🚀
+        </div>
+        <h4>
+          Performance Driven
+        </h4>
+        <p>
+          Data-backed strategies that deliver measurable growth.
+        </p>
+      </div>
+      <div
+        class="_card_06149e"
+      >
+        <div
+          class="_icon_06149e"
+        >
+          💡
+        </div>
+        <h4>
+          Innovative Thinking
+        </h4>
+        <p>
+          Creative solutions powered by technology and insight.
+        </p>
+      </div>
+      <div
+        class="_card_06149e"
+      >
+        <div
+          class="_icon_06149e"
+        >
+          🤝
+        </div>
+        <h4>
+          Collaborative Approach
+        </h4>
+        <p>
+          We partner closely with clients for shared success.
+        </p>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;

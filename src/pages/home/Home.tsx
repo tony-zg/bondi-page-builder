@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import HeroSection from '../../components/HeroSection/HeroSection';
 import TextBlock from '../../components/TextBlock/TextBlock';
+import FeatureGrid from '../../components/FeatureGrid/FeatureGrid';
 import styles from './Home.module.css';
 import type { PageData, Section } from '../../types/sections';
 
@@ -13,7 +14,7 @@ const Home: React.FC = () => {
       .then(res => res.json())
       .then(data => setPageData(data))
       .catch(err => console.error('❌ Failed to load JSON', err));
-  }, []);
+  }, [apiUrl]);
 
   const renderSection = (section: Section, i: number) => {
     switch (section.type) {
@@ -21,6 +22,8 @@ const Home: React.FC = () => {
         return <HeroSection key={i} {...section} />;
       case 'textBlock':
         return <TextBlock key={i} {...section} />;
+      case 'featureGrid':
+        return <FeatureGrid key={i} {...section} />;
       default:
         return null;
     }
