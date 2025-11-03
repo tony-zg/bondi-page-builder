@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import HeroSection from '../../components/HeroSection/HeroSection';
+import TextBlock from '../../components/TextBlock/TextBlock';
 import styles from './Home.module.css';
 import type { PageData, Section } from '../../types/sections';
 
@@ -18,6 +19,8 @@ const Home: React.FC = () => {
     switch (section.type) {
       case 'hero':
         return <HeroSection key={i} {...section} />;
+      case 'textBlock':
+        return <TextBlock key={i} {...section} />;
       default:
         return null;
     }
