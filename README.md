@@ -1,73 +1,104 @@
-# React + TypeScript + Vite
+I. How to Run the Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🛠️ Prerequisites
 
-Currently, two official plugins are available:
+- Node.js (v18 or later)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- npm or yarn
 
-## React Compiler
+▶️ Steps
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+1. Clone the repository
 
-## Expanding the ESLint configuration
+   ```
+   git clone https://github.com/tony-zg/bondi-page-builder.git
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+   cd bondi-page-builder
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. Install dependencies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   ```
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+   or
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+   ```
+   yarn install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Run the development server
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+   ```
+   npm run dev
+   ```
+
+   The project will be available at:
+
+   ```
+    http://localhost:3000
+   ```
+
+4. Run tests (optional)
+
+   ```
+   npm run test
+   ```
+
+   Uses Vitest for unit testing.
+
+5. Build for production
+   ```
+   npm run build
+   ```
+
+II. Assumptions & Simplifications
+
+- Page data is sourced from a local JSON file (public/data/pageData.json).
+
+- Implemented five main section components:
+
+  - HeroSection
+
+  - TextBlock
+
+  - FeatureGrid
+
+  - Testimonial
+
+  - CtaBanner
+
+- Components are styled with CSS Modules for scoped, maintainable styles.
+
+- TypeScript interfaces define section schemas for type safety.
+
+- The page layout is flat, it renders sections sequentially based on the JSON order.
+
+- No routing, authentication, or CMS connection, data is static for simplicity.
+
+III. Extending for Full CMS Integration
+
+To integrate with a headless CMS (e.g., Kontent.ai):
+
+1. Use the CMS SDK – Integrate the official SDK (e.g., `@kontent-ai/delivery-sdk`) instead of plain fetch for type-safe queries, filtering, and modular content support.
+
+   ```
+   npm install @kontent-ai/delivery-sdk
+   ```
+
+   or
+
+   ```
+   yarn add @kontent-ai/delivery-sdk
+   ```
+
+2. Model Components in the CMS. Each React component (Hero, FeatureGrid, etc.) corresponds to a content type in the CMS. Editors create pages by adding or reordering these content modules.
+
+3. Dynamic Page Routing. Fetch page data based on the slug (e.g., /home, /about) so routes automatically reflect new pages created in the CMS.
+
+4. TypeScript Models. Generate or define interfaces for each content type to ensure strong typing and predictable props across components.
+
+5. Preview Mode. Enable CMS preview URLs so editors can see content changes instantly in the front end.
+
+6. Caching and Revalidation. Use SWR or Next.js getStaticProps with Incremental Static Regeneration (ISR) to cache data and revalidate pages automatically when content changes.
