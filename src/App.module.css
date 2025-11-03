@@ -1,0 +1,6 @@
+.app {
+  font-family: system-ui, sans-serif;
+  background: #fafafa;
+  color: #222;
+  min-height: 100vh;
+}
