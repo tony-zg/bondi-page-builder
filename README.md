@@ -42,15 +42,22 @@ I. How to Run the Project
 
 4. Run tests (optional)
 
+   Uses Vitest for unit testing.
+
    ```
    npm run test
    ```
 
-   Uses Vitest for unit testing.
-
 5. Build for production
    ```
    npm run build
+   ```
+6. Live Demo
+
+   Check out the deployed project here:
+
+   ```
+   https://bondi-page-builder.netlify.app/
    ```
 
 II. Assumptions & Simplifications
