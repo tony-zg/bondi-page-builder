@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import HeroSection from '../../components/HeroSection/HeroSection';
 import TextBlock from '../../components/TextBlock/TextBlock';
 import FeatureGrid from '../../components/FeatureGrid/FeatureGrid';
+import Testimonial from '../../components/Testimonial/Testimonial';
 import styles from './Home.module.css';
 import type { PageData, Section } from '../../types/sections';
 
@@ -24,6 +25,8 @@ const Home: React.FC = () => {
         return <TextBlock key={i} {...section} />;
       case 'featureGrid':
         return <FeatureGrid key={i} {...section} />;
+      case 'testimonial':
+        return <Testimonial key={i} {...section} />;
       default:
         return null;
     }

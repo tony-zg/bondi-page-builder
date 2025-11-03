@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Testimonial > matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="_wrapper_ff45d6"
+  >
+    <h3
+      class="_title_ff45d6"
+    >
+      What Our Clients Say
+    </h3>
+    <div
+      class="_grid_ff45d6"
+    >
+      <div
+        class="_card_ff45d6"
+      >
+        <p
+          class="_quote_ff45d6"
+        >
+          “Bondi transformed our customer engagement strategy — results within weeks!”
+        </p>
+        <p
+          class="_name_ff45d6"
+        >
+          Sarah Lee
+        </p>
+        <p
+          class="_company_ff45d6"
+        >
+          BrightWorks
+        </p>
+      </div>
+      <div
+        class="_card_ff45d6"
+      >
+        <p
+          class="_quote_ff45d6"
+        >
+          “Smart, responsive, and genuinely invested in our success.”
+        </p>
+        <p
+          class="_name_ff45d6"
+        >
+          Tom Nguyen
+        </p>
+        <p
+          class="_company_ff45d6"
+        >
+          RetailCo
+        </p>
+      </div>
+    </div>
+  </section>
+</DocumentFragment>
+`;
