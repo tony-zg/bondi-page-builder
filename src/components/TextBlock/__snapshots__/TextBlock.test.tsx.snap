@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TextBlock > matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="_block_2c1678"
+  >
+    <h3>
+      About Bondi
+    </h3>
+    <p>
+      Bondi is a leading provider of digital marketing solutions.
+    </p>
+  </section>
+</DocumentFragment>
+`;
